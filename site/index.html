@@ -25,10 +25,10 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 html.no [lang="en"], html.en [lang="no"] { display: none !important; }
 
 nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 16px var(--pad); background: rgba(11,15,14,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-.brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 18px; letter-spacing: -.01em; }
+.brand { display: flex; align-items: center; gap: 12px; white-space: nowrap; font-weight: 600; font-size: 18px; letter-spacing: -.01em; }
 .logo { width: 24px; height: 24px; border: 3px solid var(--accent); border-radius: 50%; display: grid; place-items: center; }
 .logo i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.links { display: flex; gap: 34px; color: var(--muted); font-size: 15px; }
+.links { display: flex; gap: clamp(20px, 2.4vw, 34px); color: var(--muted); font-size: 15px; white-space: nowrap; }
 .links a:hover { color: var(--text); }
 .right { display: flex; gap: 18px; align-items: center; font-size: 15px; }
 .lang { background: none; border: 0; color: var(--dim); font: inherit; cursor: pointer; padding: 4px; }
@@ -129,8 +129,11 @@ footer { padding: 28px var(--pad); border-top: 1px solid var(--line); color: var
   .pipe { grid-template-columns: repeat(3, 1fr); }
   .node:nth-child(3)::after { display: none; }
 }
-@media (max-width: 860px) {
+/* below ~1100px the four text links no longer fit on one line next to the brand and buttons */
+@media (max-width: 1100px) {
   .links { display: none; }
+}
+@media (max-width: 860px) {
   .grid, .notes { grid-template-columns: 1fr; }
   .steps, .stats { grid-template-columns: 1fr 1fr; }
   .stat:nth-child(2) { border-right: 0; }

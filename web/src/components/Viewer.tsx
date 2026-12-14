@@ -25,7 +25,7 @@ type Props = {
 export default function Viewer(props: Props) {
   const { tab, setTab } = props;
   return (
-    <section className="flex min-h-[70vh] w-full shrink-0 flex-col border-t border-line bg-panel-2 lg:min-h-0 lg:w-[44%] lg:max-w-[720px] lg:border-t-0">
+    <section className="flex min-h-[70vh] w-full shrink-0 flex-col border-t border-line bg-panel-2 lg:min-h-0 lg:w-[38%] lg:max-w-[720px] lg:border-t-0 xl:w-[44%]">
       <div className="flex items-center gap-1.5 border-b border-line px-4 py-2.5">
         <TabButton active={tab === "page"} onClick={() => setTab("page")}>
           Page
