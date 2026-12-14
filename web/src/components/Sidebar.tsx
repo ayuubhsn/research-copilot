@@ -22,7 +22,7 @@ export default function Sidebar(props: Props) {
   const { docs, docId, live, upload, turns, activeId } = props;
 
   return (
-    <aside className="hidden w-64 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line bg-panel-2 p-4 lg:flex">
+    <aside className="hidden w-56 shrink-0 flex-col gap-6 overflow-y-auto border-r border-line bg-panel-2 p-4 lg:flex xl:w-64">
       <section>
         <h2 className="mb-2.5 text-xs font-semibold tracking-wide text-muted uppercase">Library</h2>
         <ul className="flex flex-col gap-1.5">
